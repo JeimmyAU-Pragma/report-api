@@ -1,0 +1,36 @@
+
+server:
+  port: 8085
+
+spring:
+  application:
+    name: Report-api
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/report_db
+      auto-index-creation: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.r2dbc.R2dbcAutoConfigurationy t
+  rabbitmq:
+    host: localhost
+    port: 5672
+    listener:
+      simple:
+        missing-queues-fatal: false
+
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: alpha
+    tagsSorter: alpha
+  webjars:
+    prefix: ""
+
+adapters:
+  restconsumer:
+    bootcamp:
+      url: http://localhost:8083
